@@ -1,0 +1,291 @@
+.christmas-experience {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  min-height: 100svh;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+  padding: max(26px, env(safe-area-inset-top)) 22px max(22px, env(safe-area-inset-bottom));
+  background:
+    radial-gradient(ellipse at 50% 64%, rgba(92, 72, 66, .23), transparent 42%),
+    linear-gradient(180deg, #111724 0%, #171d2b 54%, #10131b 100%);
+}
+
+.scene-background, .snowfall {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.scene-background::before {
+  position: absolute;
+  inset: 0;
+  content: '';
+  opacity: .4;
+  background-image: radial-gradient(rgba(238, 222, 190, .28) .7px, transparent .7px);
+  background-size: 39px 39px;
+  mask-image: linear-gradient(to bottom, #000, transparent 72%);
+}
+
+.moon-glow {
+  position: absolute;
+  top: 8%;
+  right: 13%;
+  width: clamp(90px, 17vw, 190px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(230, 220, 195, .17), rgba(206, 196, 176, .045) 48%, transparent 70%);
+  filter: blur(2px);
+}
+
+.distant-castle {
+  position: absolute;
+  right: 8%;
+  bottom: 17%;
+  width: min(42vw, 430px);
+  height: 28%;
+  opacity: .38;
+  filter: drop-shadow(0 0 22px rgba(218, 176, 111, .12));
+}
+
+.castle-wall {
+  position: absolute;
+  right: 12%;
+  bottom: 0;
+  width: 70%;
+  height: 54%;
+  background: linear-gradient(90deg, #1a202b, #262a34 48%, #171d29);
+  clip-path: polygon(0 12%, 100% 12%, 100% 100%, 0 100%);
+}
+
+.castle-tower {
+  position: absolute;
+  bottom: 24%;
+  width: 23%;
+  height: 76%;
+  background: linear-gradient(90deg, #171d29, #292c36, #171d29);
+  clip-path: polygon(0 100%, 0 25%, 50% 0, 100% 25%, 100% 100%);
+}
+.tower-one { right: 63%; }
+.tower-two { right: 3%; height: 62%; }
+
+.castle-window {
+  position: absolute;
+  z-index: 1;
+  bottom: 17%;
+  width: 7px;
+  height: 17px;
+  border-radius: 8px 8px 1px 1px;
+  background: #d8a95f;
+  box-shadow: 0 0 13px 3px rgba(218, 169, 95, .28);
+}
+.window-one { right: 43%; }
+.window-two { right: 23%; }
+
+.pine-line {
+  position: absolute;
+  right: -4%;
+  bottom: 8%;
+  left: -4%;
+  height: 22%;
+  opacity: .75;
+  background: linear-gradient(180deg, transparent, #10151d 62%);
+}
+.pine-line::before, .pine-line::after {
+  position: absolute;
+  bottom: 0;
+  width: 48%;
+  height: 100%;
+  content: '';
+  background: repeating-conic-gradient(from 135deg at 50% 100%, transparent 0 12deg, #101821 12deg 24deg, transparent 24deg 36deg);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+.pine-line::before { left: -5%; }
+.pine-line::after { right: -5%; transform: scaleX(-1); }
+.pine-line-front { bottom: 0; opacity: .95; transform: scale(1.12); }
+
+.ground-mist {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 28%;
+  background: linear-gradient(0deg, rgba(10, 14, 20, .95), transparent);
+}
+
+.snowflake {
+  position: absolute;
+  top: -12px;
+  left: var(--left);
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: rgba(244, 240, 226, .78);
+  box-shadow: 0 0 7px rgba(238, 232, 215, .28);
+  opacity: .65;
+  animation: snowfall var(--duration) linear var(--delay) infinite;
+}
+
+@keyframes snowfall {
+  to { transform: translate3d(var(--drift), 110vh, 0); }
+}
+
+.top-mark {
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  color: rgba(222, 196, 151, .74);
+  font-family: 'Cinzel', serif;
+  font-size: 9px;
+  letter-spacing: .24em;
+  text-transform: uppercase;
+}
+.top-mark-line { width: 27px; height: 1px; background: rgba(200, 166, 106, .45); }
+
+.experience-content {
+  z-index: 1;
+  display: grid;
+  width: min(100%, 850px);
+  flex: 1;
+  place-items: center;
+  padding: 34px 0 46px;
+}
+.experience-content.is-open { align-items: start; }
+
+.intro-panel { width: 100%; text-align: center; }
+.eyebrow {
+  margin: 0 0 13px;
+  color: var(--gold);
+  font-family: 'Cinzel', serif;
+  font-size: 10px;
+  letter-spacing: .25em;
+  text-transform: uppercase;
+}
+.intro-panel h1 {
+  margin: 0;
+  color: #f0dfbd;
+  font-family: 'Cinzel', serif;
+  font-size: clamp(27px, 5vw, 43px);
+  font-weight: 400;
+  letter-spacing: .045em;
+  text-shadow: 0 3px 25px rgba(0, 0, 0, .42);
+}
+.intro-dedication {
+  max-width: 390px;
+  margin: 13px auto 35px;
+  color: rgba(229, 220, 204, .72);
+  font-size: 18px;
+  font-style: italic;
+  line-height: 1.45;
+}
+
+.envelope-button {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+  padding: 0;
+  border: 0;
+  color: inherit;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.envelope {
+  position: relative;
+  display: block;
+  width: clamp(220px, 52vw, 310px);
+  height: clamp(145px, 34vw, 205px);
+  filter: drop-shadow(0 22px 28px rgba(0, 0, 0, .42));
+  transition: transform .45s ease, filter .45s ease;
+}
+.envelope-button:hover .envelope {
+  transform: translateY(-5px);
+  filter: drop-shadow(0 27px 32px rgba(0, 0, 0, .48));
+}
+.envelope-paper {
+  position: absolute;
+  inset: 5% 8% 7%;
+  background: linear-gradient(135deg, #e8d8b6, #bda77f);
+}
+.envelope-back {
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(220, 185, 125, .48);
+  border-radius: 4px;
+  background: linear-gradient(145deg, #57232a, #35171e 75%);
+}
+.envelope-front {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(145deg, #742b34, #4b1c26);
+  clip-path: polygon(0 0, 50% 58%, 100% 0, 100% 100%, 0 100%);
+}
+.envelope-flap {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: linear-gradient(145deg, #8a3940, #5b202b);
+  clip-path: polygon(0 0, 100% 0, 50% 62%);
+}
+.wax-seal {
+  position: absolute;
+  z-index: 3;
+  top: 45%;
+  left: 50%;
+  display: grid;
+  width: 54px;
+  aspect-ratio: 1;
+  place-items: center;
+  transform: translate(-50%, -10%);
+  border: 2px solid rgba(222, 160, 123, .45);
+  border-radius: 46% 54% 50% 48%;
+  background: radial-gradient(circle at 35% 28%, #a84748, #6c1725 70%);
+  box-shadow: inset 0 0 0 3px rgba(54, 8, 15, .22), 0 4px 10px rgba(0, 0, 0, .35);
+}
+.wax-monogram {
+  color: #e4c18d;
+  font-family: 'IM Fell English', serif;
+  font-size: 25px;
+  font-style: italic;
+}
+.open-instruction {
+  color: rgba(231, 211, 177, .9);
+  font-family: 'Cinzel', serif;
+  font-size: 10px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+.intro-footnote {
+  margin: 28px 0 0;
+  color: rgba(220, 213, 198, .42);
+  font-size: 15px;
+  font-style: italic;
+}
+
+.scene-footer {
+  z-index: 1;
+  color: rgba(215, 197, 164, .46);
+  font-size: 15px;
+  font-style: italic;
+  letter-spacing: .04em;
+}
+
+@media (max-width: 600px) {
+  .christmas-experience { padding-right: 17px; padding-left: 17px; }
+  .top-mark { gap: 9px; font-size: 8px; letter-spacing: .17em; }
+  .top-mark-line { width: 17px; }
+  .experience-content { padding-top: 27px; padding-bottom: 34px; }
+  .intro-dedication { max-width: 300px; font-size: 17px; }
+  .distant-castle { right: -2%; bottom: 14%; width: 58vw; opacity: .28; }
+  .scene-footer { font-size: 13px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snowflake { animation: none; display: none; }
+  .envelope { transition: none; }
+}
