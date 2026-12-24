@@ -2,24 +2,6 @@ import { memo } from 'react'
 import Snowfall from './Snowfall.jsx'
 
 function ChristmasScene() {
-  return (
-    <>
-      <div className="scene-background" aria-hidden="true">
-        <div className="moon-glow" />
-        <div className="distant-castle">
-          <span className="castle-tower tower-one" />
-          <span className="castle-tower tower-two" />
-          <span className="castle-wall" />
-          <span className="castle-window window-one" />
-          <span className="castle-window window-two" />
-        </div>
-        <div className="pine-line pine-line-back" />
-        <div className="pine-line pine-line-front" />
-        <div className="ground-mist" />
-      </div>
-      <Snowfall />
-    </>
-  )
+  return <><div className="scene-background" aria-hidden="true"><div className="red-aura"/><div className="ambient-grain"/><div className="distant-lights">{Array.from({length:8},(_,i)=><i key={i}/>)}</div></div><Snowfall/></>
 }
-
 export default memo(ChristmasScene)
