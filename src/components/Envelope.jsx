@@ -1,31 +1,27 @@
 import { motion } from 'motion/react'
 
-export default function Envelope({ onOpen }) {
-  return (
-    <motion.section
-      className="intro-panel"
-      initial={{ opacity: 0, y: 22 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 1, ease: [0.2, 0.7, 0.2, 1] }}
-      aria-labelledby="intro-title"
-    >
-      <p className="eyebrow">Uma correspondência de Natal</p>
-      <h1 id="intro-title">Para minha amada</h1>
-      <p className="intro-dedication">Uma mensagem atravessando a distância, escrita especialmente para ti.</p>
-
-      <button className="envelope-button" type="button" onClick={onOpen} aria-label="Romper o lacre e abrir a carta">
-        <span className="envelope" aria-hidden="true">
-          <span className="envelope-paper" />
-          <span className="envelope-back" />
-          <span className="envelope-flap" />
-          <span className="envelope-front" />
-          <span className="wax-seal">
-            <span className="wax-monogram">P</span>
-          </span>
-        </span>
-        <span className="open-instruction">Romper o lacre para abrir</span>
-      </button>
-      <p className="intro-footnote">Escrita sob a luz de uma noite de inverno</p>
-    </motion.section>
-  )
+export default function Envelope({ onOpen, isOpening }) {
+  return <motion.section className={`globe-composition ${isOpening?'globe-opening':''}`}
+    initial={{opacity:0,y:30,scale:.94}} animate={{opacity:1,y:0,scale:1}}
+    transition={{delay:.18,duration:1.1,ease:[.2,.8,.2,1]}} aria-label="Globo de neve de Natal">
+    <div className="globe-halo"/>
+    <div className="globe" aria-hidden="true">
+      <div className="globe-scene">
+        <span className="globe-moon"/>
+        <div className="mini-tree tree-back"><i/><i/><i/><b/></div>
+        <div className="mini-tree tree-front"><i/><i/><i/><b/></div>
+        <div className="mini-cottage"><i className="cottage-roof"/><i className="cottage-body"/><i className="cottage-window window-a"/><i className="cottage-window window-b"/><i className="cottage-door"/></div>
+        <span className="globe-star star-a">✦</span><span className="globe-star star-b">✧</span><span className="globe-star star-c">✦</span>
+        <div className="globe-ground"/>
+        <div className="globe-particles">{Array.from({length:12},(_,i)=><i key={i}/>)}</div>
+      </div>
+      <div className="globe-reflection reflection-one"/><div className="globe-reflection reflection-two"/><div className="glass-shine"/>
+      <div className="globe-snow"/>
+    </div>
+    <div className="globe-base"><span/></div>
+    <motion.button className="open-letter-button" onClick={onOpen} disabled={isOpening} type="button" whileHover={!isOpening?{scale:1.045}:{}} whileTap={!isOpening?{scale:.97}:{}}>
+      <span className="open-button-icon">{isOpening?'✦':'↗'}</span>{isOpening?'A magia está começando':'Abrir minha carta'}
+    </motion.button>
+    <p className="globe-hint">{isOpening?'Uma mensagem está a caminho...':'Toque para revelar a surpresa'}</p>
+  </motion.section>
 }
