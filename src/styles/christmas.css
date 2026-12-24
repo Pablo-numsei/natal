@@ -41,3 +41,40 @@
 @media(max-width:700px){.christmas-experience{padding:8px}.christmas-frame{min-height:calc(100svh - 16px);border-radius:23px}.top-mark{padding:18px 17px}.top-date{display:none}.brand-mark{font-size:14px}.top-edition{font-size:7px}.cover-stage{min-height:650px;padding:30px 14px 80px;justify-content:flex-start}.hero-copy{margin-top:38px}.hero-kicker{font-size:8px;letter-spacing:.18em}.hero-copy h1{margin-top:9px;font-size:clamp(52px,15vw,100px)}.hero-description{margin-top:8px;font-size:16px}.globe-composition{width:100%;margin-top:26px}.globe{width:clamp(250px,76vw,355px)}.globe-base{width:48%}.cover-caption{bottom:8%;font-size:11px}.cover-caption-left{left:18px}.cover-caption-right{right:18px}.caption-orbit{width:30px;height:30px}.cover-bottom{right:17px;bottom:17px;left:17px;font-size:7px;letter-spacing:.08em}.cover-bottom span:nth-child(2){display:none}}
 @media(max-width:370px){.hero-copy h1{font-size:49px}.globe{width:245px}.cover-caption-right{display:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.snowflake{display:none}}
+
+/* Persistent snow motion and the compact keepsake globe shown with the letter. */
+.globe-snow{
+  opacity:.48;
+  background-image:radial-gradient(#fff6e4 1px,transparent 2px),radial-gradient(#ffefcfc9 1.5px,transparent 2.5px);
+  background-size:23px 27px,37px 41px;
+  animation:snow-swirl 18s linear infinite;
+}
+.globe-opening .globe-snow{opacity:.95;animation:snow-swirl 1.1s ease-in-out 2}
+.globe-scene{animation:scene-drift 12s ease-in-out infinite alternate}
+@keyframes scene-drift{from{transform:translate3d(-1px,1px,0) rotate(-.6deg)}to{transform:translate3d(1px,-2px,0) rotate(.6deg)}}
+.globe-particles i{animation-duration:3.8s}
+.globe-compact{width:100%;max-width:190px;margin:0 auto 22px;pointer-events:none}
+.globe-compact .globe{width:clamp(118px,19vw,160px);box-shadow:inset 6px 3px 13px #ffffff33,inset -8px -6px 15px #47000c4d,0 0 0 1px #ffe8d040,0 0 25px #ffc18f55,0 12px 24px #2e00084d}
+.globe-compact .globe-base{width:58%;height:17px}
+.globe-compact .globe-base span{top:3px;height:2px}
+.globe-compact .globe-halo{width:120%;top:-5%}
+.letter-globe-dock{display:flex;justify-content:center;min-height:145px}
+.return-cover-button{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  margin:28px auto 8px;padding:12px 20px;border:1px solid #f1d5a27a;
+  border-radius:999px;color:#f8e8c9;background:rgba(75,12,20,.62);
+  box-shadow:0 5px 22px #17000645;font-family:'Cinzel',serif;
+  font-size:10px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;
+  transition:background .25s,border-color .25s,box-shadow .25s;
+}
+.return-cover-button:hover{background:rgba(112,20,29,.82);border-color:#f5d8a8;box-shadow:0 7px 28px #17000666}
+.return-cover-button span{font-size:18px;line-height:1}
+@media(max-width:600px){
+  .letter-globe-dock{min-height:112px}
+  .globe-compact{max-width:135px;margin-bottom:14px}
+  .globe-compact .globe{width:112px}
+  .return-cover-button{margin-top:23px;padding:11px 16px;font-size:9px}
+}
+@media(prefers-reduced-motion:reduce){
+  .globe-snow,.globe-scene{animation:none!important}
+}
