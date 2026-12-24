@@ -9,10 +9,20 @@ import './styles/letter.css'
 export default function App() {
   const [opening, setOpening] = useState(false)
   const [opened, setOpened] = useState(false)
+
   const reveal = () => {
     if (opening || opened) return
     setOpening(true)
-    window.setTimeout(() => { setOpened(true); setOpening(false) }, 1750)
+    window.setTimeout(() => {
+      setOpened(true)
+      setOpening(false)
+    }, 1750)
+  }
+
+  const returnToCover = () => {
+    setOpened(false)
+    setOpening(false)
+    window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
   return <main className="christmas-experience">
@@ -35,9 +45,15 @@ export default function App() {
           <div className="cover-caption cover-caption-right"><span className="caption-orbit">✧</span>Uma carta<br/>esperando por ti</div>
           <div className="cover-bottom"><span>Para Karina</span><span>Com amor, Pablo</span><span>24 / 12 / 2026</span></div>
         </motion.div> : <motion.section key="letter" className="letter-stage" initial={{opacity:0,y:30,scale:.97}} animate={{opacity:1,y:0,scale:1}} transition={{duration:.9,ease:[.2,.8,.2,1]}}>
+          <div className="letter-globe-dock">
+            <Envelope compact />
+          </div>
           <p className="eyebrow letter-eyebrow">Uma mensagem guardada para ti</p>
           <ScrollLetter/>
           <p className="letter-afterword">Feliz Natal, minha amada.</p>
+          <motion.button className="return-cover-button" type="button" onClick={returnToCover} whileHover={{y:-2}} whileTap={{scale:.98}}>
+            <span aria-hidden="true">↶</span> Voltar à tela inicial
+          </motion.button>
         </motion.section>}
       </AnimatePresence>
       <footer className="scene-footer">Que a magia desta noite te acompanhe <span>✦</span></footer>
