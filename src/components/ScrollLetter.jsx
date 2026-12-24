@@ -1,9 +1,9 @@
 import { motion } from 'motion/react'
 
 const paragraphs = [
-  'Que estas palavras te encontrem em paz nesta noite de Natal. Se eu pudesse transformar meus pensamentos em algo que atravessasse qualquer distância, escolheria uma carta — feita com calma, guardada com carinho e enviada diretamente ao teu coração.',
+  'Que estas palavras te encontrem em paz nesta noite de Natal. Se eu pudesse transformar meus pensamentos em algo que atravessasse qualquer distância, escolheria uma carta, feita com calma, guardada com carinho e enviada diretamente ao teu coração.',
   'Neste ano, entre tantos dias e acontecimentos, houve algo que tornou minha caminhada diferente: ter você fazendo parte dela. Mesmo quando os quilômetros se colocam entre nós, continuo encontrando valor nas conversas, nos pequenos gestos e na escolha diária de permanecer ao teu lado.',
-  'Não posso prometer que todos os caminhos serão simples, nem que o tempo apressará os nossos encontros. Posso, porém, dizer que desejo continuar construindo nossa história com sinceridade, cuidado e respeito — um dia de cada vez.',
+  'Não posso prometer que todos os caminhos serão simples, nem que o tempo apressará os nossos encontros. Posso, porém, dizer que desejo continuar construindo nossa história com sinceridade, cuidado e respeito, um dia de cada vez.',
   'Que este Natal seja um lembrete de que algumas presenças não dependem da proximidade para serem importantes. E que os próximos capítulos nos tragam oportunidades de transformar planos em lembranças vividas lado a lado.',
 ]
 
